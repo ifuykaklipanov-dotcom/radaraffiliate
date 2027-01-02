@@ -52,7 +52,8 @@
   .hero{padding:72px 0 64px;position:relative;overflow:hidden}
   .hero-glow{position:absolute;width:640px;height:640px;border-radius:50%;top:-220px;right:-160px;background:radial-gradient(closest-side,rgba(255,106,31,.22),transparent 70%);pointer-events:none}
   .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;position:relative}
-  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} }
+  .hero-grid>*{min-width:0}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:minmax(0,1fr)} }
   .eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-soft);display:flex;align-items:center;gap:8px}
   .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
   .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;margin:16px 0 20px;font-weight:800}
@@ -155,6 +156,20 @@
   #stickybar .sb-price{font-weight:700}
   #stickybar .sb-price small{display:block;font-weight:400;color:var(--text-faint);font-size:12px}
 </style>
+<script>
+  // Meta Pixel. Dataset "Resilience" (satu-satunya pixel di akun iklan).
+  var META_PIXEL_ID = '274653603762957';
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+    // Klik tombol beli (menuju lynk.id) dicatat sebagai InitiateCheckout.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="https://lynk.id/"]');
+      if (a) fbq('track', 'InitiateCheckout', { value: 49000, currency: 'IDR' });
+    });
+  }
+</script>
 </head>
 <body>
 
@@ -179,6 +194,7 @@
         <a class="btn btn-primary" href="https://lynk.id/yufitau/d791p1y7222z">Beli Sekarang — Rp49.000</a>
         <a class="btn btn-ghost" href="#fitur">Lihat semua fitur</a>
       </div>
+      <p style="margin:-16px 0 24px;font-size:13px;color:var(--text-dim)">Dipakai di laptop/PC (Chrome), bukan di HP.</p>
       <div class="chips">
         <span class="chip">Rating 4,7+</span>
         <span class="chip">Komisi Rp3.000+</span>
